@@ -1,0 +1,73 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pkl
+
+# Virtual environments
+venv/
+.env/
+.venv/
+
+# =========================
+# Jupyter / IPython
+# =========================
+.ipynb_checkpoints/
+*.ipynb
+
+# =========================
+# Spark
+# =========================
+# Spark logs
+logs/
+*.log
+
+# Checkpoint directories
+checkpoints/
+*.tmp
+*.temp
+
+# Hadoop / YARN temp files
+hdfs_tmp/
+yarn_tmp/
+
+# =========================
+# Data
+# =========================
+# Raw or processed data
+data/
+*.csv
+*.parquet
+*.json
+*.avro
+*.orc
+*.tsv
+
+# =========================
+# Docker
+# =========================
+docker/
+*.dockerfile
+.dockerignore
+
+# =========================
+# IDEs
+# =========================
+.vscode/
+.idea/
+*.iml
+
+# =========================
+# Misc
+# =========================
+*.swp
+*.swo
+*.bak
+*.old
+*.orig
+.DS_Store
+Thumbs.db
