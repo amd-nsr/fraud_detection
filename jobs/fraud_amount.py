@@ -1,5 +1,14 @@
 from pyspark.sql.functions import avg, stddev, col, when, lit
-from utils.helpers import user_30d_window
+from pyspark.sql.window import Window
+
+
+user_30d_window = (
+    Window
+    .partitionBy("user_id")
+    .orderBy("transaction_ts")
+    .rangeBetween(-30 * 86400, 0)
+)
+
 
 def detect_unusaul_ammount(df):
     return (
@@ -17,7 +26,7 @@ def flag_unusual_amount(df):
             when(
                 col("stddev_30d_amount").isNotNull() &
                 (col("amount") > col("avg_30d_amount") + 3 * col("stddev_30d_amount")),
-                lit(50)
+                lit(20)
             )
             .otherwise(lit(0))
         )

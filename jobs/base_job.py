@@ -1,4 +1,6 @@
 from utils.spark_session import get_spark_session
+from pyspark.sql.functions import col, to_date
+
 
 def read_data(file_path):
     """
@@ -14,7 +16,6 @@ def read_data(file_path):
     return df
 
 
-from pyspark.sql.functions import col, to_date
 def preprocess_transactions(df):
     """
     Preprocesses the transaction data by filtering out invalid records and selecting relevant columns.

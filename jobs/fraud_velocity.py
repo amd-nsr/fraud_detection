@@ -41,3 +41,9 @@ def flag_rapid_transactions(df, windows_df):
         )
         .drop("trx_counts", "window")
     )
+
+
+def run_fraud_velocity_detection(df):
+    windows_df = detect_rapid_transactions(df)
+    df = flag_rapid_transactions(df, windows_df)
+    return df
